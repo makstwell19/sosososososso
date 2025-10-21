@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Магический блог Алексея</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #4b0082, #000);
+      color: #fff;
+      font-family: 'Comic Sans MS', cursive;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #adff2f;
+      color: #000;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav {
+      background-color: #800080;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .post {
+      background-color: #333;
+      margin: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #adff2f;
+    }
+    .post img {
+      max-width: 100%;
+      border-radius: 5px;
+    }
+    .button {
+      background-color: #adff2f;
+      color: #000;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #broom {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 100px;
+      transition: transform 0.5s;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Добро пожаловать в мой мир мемов, магии и мусорных фонов
+  </header>
+
+  <nav>
+    <a href="#about">О себе</a>
+    <a href="#gallery">Мем-галерея</a>
+    <a href="#blog">Блог</a>
+    <a href="#projects">Проекты</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+
+  <section id="blog">
+    <div class="post">
+      <h2>Каска на чайнике — новый тренд?</h2>
+      <img src="https://copilot.microsoft.com/th/id/BCO.7e3c3c3d-7b3c-4c3f-9f3c-7e3c3c3d7b3c.png" alt="Чайник в каске">
+      <p>Когда чайник становится строителем, даже вода кипит по-другому.</p>
+      <p>Теги: #мем #урбанфэнтези #чайник #каска</p>
+      <button class="button">Лайкнуть</button>
+    </div>
+
+    <div class="post">
+      <h2>Загадочная баночка с пикселями</h2>
+      <img src="https://copilot.microsoft.com/th/id/BCO.8a8a8a8a-8a8a-4a8a-9a8a-8a8a8a8a8a8a.png" alt="Банка с пикселями">
+      <p>Что внутри? Никто не знает. Но она светится и шепчет странные фразы.</p>
+      <p>Теги: #банка #пиксели #магия #мем</p>
+      <button class="button">Лайкнуть</button>
+    </div>
+
+    <div class="post">
+      <h2>Сварщик-пеликан: магия на стройке</h2>
+      <img src="https://copilot.microsoft.com/th/id/BCO.17652f41-513d-4e30-a7e5-f04a9f7b542b.png" alt="Сварщик-пеликан">
+      <p>Когда пеликан надевает каску и берёт сварочный аппарат, даже бетон начинает светиться. Урбан-фэнтези в чистом виде.</p>
+      <p>Теги: #пеликан #сварка #урбанфэнтези #мем #стройка</p>
+      <button class="button">Лайкнуть</button>
+    </div>
+
+    <div class="post">
+      <h2>Лягушка на самокате с огуречным шлемом</h2>
+      <img src="https://copilot.microsoft.com/th/id/BCO.fcf8cb4d-9c6e-49ab-91b2-e3380e0520ed.png" alt="Лягушка на самокате">
+      <p>Когда безопасность — превыше всего, даже огурец становится шлемом. Лягушка мчится сквозь стройку, оставляя за собой пиксельный след.</p>
+      <p>Теги: #лягушка #самокат #огурец #мем #урбанфэнтези</p>
+      <button class="button">Лайкнуть</button>
+    </div>
+
+    <button class="button" onclick="showRandomMeme()">🎲 Случайный мем</button>
+  </section>
+
+  <img src="https://copilot.microsoft.com/th/id/BCO.broom-icon.png" alt="Метла" id="broom">
+
+  <script>
+    const memes = [
+      "Каска на чайнике — новый тренд?",
+      "Загадочная баночка с пикселями",
+      "Сварщик-пеликан: магия на стройке",
+      "Лягушка на самокате с огуречным шлемом"
+    ];
+
+    function showRandomMeme() {
+      const random = memes[Math.floor(Math.random() * memes.length)];
+      alert("🧙‍♂️ Сегодняшний мем: " + random);
+    }
+
+    const spells = ["✨ Пикселус!", "💥 Меморио!", "🌀 Урбанус!", "🔥 Строймагия!", "🥒 Огуречус!"];
+    document.querySelectorAll(".post").forEach(post => {
+      post.addEventListener("click", () => {
+        const spell = spells[Math.floor(Math.random() * spells.length)];
+        alert("Заклинание активировано: " + spell);
+      });
+    });
+
+    const broom = document.getElementById("broom");
+    if (broom) {
+      broom.addEventListener("mouseover", () => {
+        broom.style.transform = "translateY(-50px) rotate(-20deg)";
+      });
+      broom.addEventListener("mouseout", () => {
+        broom.style.transform = "translateY(0) rotate(0)";
+      });
+    }
+  </script>
+</body>
+</html>
